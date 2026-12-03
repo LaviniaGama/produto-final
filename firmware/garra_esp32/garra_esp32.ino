@@ -170,88 +170,109 @@ const char PAGINA_HTML[] PROGMEM = R"rawliteral(
 <p class="dica">Segure um botão para mover e solte para parar.</p>
 
 <script>
-const $ = id => document.getElementById(id);
-const ICON = {
+var $ = function(id) { return document.getElementById(id); };
+var ICON = {
   l: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
   r: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>'
 };
-let estado = null, segurando = {}, ocupado = false, fila = null, falhas = 0;
-
+var estado = null, segurando = {}, ocupado = false, fila = null, falhas = 0;
+var inicial = [{n:'Base',m:'Esquerda',p:'Direita'},{n:'Ombro',m:'Desce',p:'Sobe'},{n:'Cotovelo',m:'Recolhe',p:'Estica'},{n:'Garra',m:'Abre',p:'Fecha'}];
 function online(ok) {
   falhas = ok ? 0 : falhas + 1;
-  const on = ok || (falhas < 3 && $('st').classList.contains('on'));
+  var on = ok || (falhas < 3 && $('st').classList.contains('on'));
   $('st').classList.toggle('on', on);
   $('st').querySelector('span').textContent = on ? 'conectado' : 'desconectado';
 }
-function vibrar(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
-
-// Uma requisição por vez; comandos que chegam enquanto isso são juntados
+function vibrar(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
 function enviar(m) {
   if (ocupado) { fila = fila ? fila + ';' + m : m; return; }
   ocupado = true;
-  const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 1500);
-  fetch('/cmd?c=' + encodeURIComponent(m), { cache: 'no-store', signal: ctl.signal })
-    .then(r => r.json()).then(s => { online(true); atualizar(s); })
-    .catch(() => online(false))
-    .finally(() => { clearTimeout(to); ocupado = false; if (fila) { const f = fila; fila = null; enviar(f); } });
+  var req = new XMLHttpRequest(), terminou = false;
+  function concluir(ok, dados) {
+    if (terminou) return;
+    terminou = true; ocupado = false;
+    if (ok) { online(true); atualizar(dados); } else { online(false); }
+    if (fila) { var proximo = fila; fila = null; enviar(proximo); }
+  }
+  req.open('GET', '/cmd?c=' + encodeURIComponent(m), true);
+  req.timeout = 3000;
+  req.onreadystatechange = function() {
+    if (req.readyState !== 4) return;
+    try {
+      if (req.status < 200 || req.status >= 300) return concluir(false);
+      var dados = JSON.parse(req.responseText);
+      if (!dados || !dados.j || !dados.j.length) return concluir(false);
+      concluir(true, dados);
+    } catch (e) { concluir(false); }
+  };
+  req.onerror = function() { concluir(false); };
+  req.ontimeout = function() { concluir(false); };
+  req.send(null);
 }
-
 function montar(j) {
-  $('grid').innerHTML = j.map((x, i) => `
-    <div class="card">
-      <div class="top"><span class="name">${x.n}</span><span class="tag" id="t${i}">parado</span></div>
-      <div class="row">
-        <button type="button" class="hold" data-i="${i}" data-d="-1">${ICON.l}${x.m}</button>
-        <button type="button" class="hold" data-i="${i}" data-d="1">${x.p}${ICON.r}</button>
-      </div>
-    </div>`).join('');
-  document.querySelectorAll('.hold').forEach(b => {
-    const i = +b.dataset.i, d = +b.dataset.d;
-    const ini = e => {
-      e.preventDefault();
-      if (b.setPointerCapture) try { b.setPointerCapture(e.pointerId); } catch (_) {}
-      segurando[i] = d; b.classList.add('on'); vibrar(12); enviar(`m,${i},${d}`);
-    };
-    const fim = () => {
-      if (segurando[i] !== d) return;
-      delete segurando[i]; b.classList.remove('on'); enviar(`m,${i},0`);
-    };
-    b.addEventListener('pointerdown', ini);
-    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => b.addEventListener(ev, fim));
-    b.addEventListener('contextmenu', e => e.preventDefault());
-  });
+  var html = '', i;
+  for (i = 0; i < j.length; i++) {
+    html += '<div class="card"><div class="top"><span class="name">' + j[i].n + '</span><span class="tag" id="t' + i + '">parado</span></div>' +
+      '<div class="row"><button type="button" class="hold" data-i="' + i + '" data-d="-1">' + ICON.l + j[i].m + '</button>' +
+      '<button type="button" class="hold" data-i="' + i + '" data-d="1">' + j[i].p + ICON.r + '</button></div></div>';
+  }
+  $('grid').innerHTML = html;
+  var botoes = document.querySelectorAll('.hold');
+  for (i = 0; i < botoes.length; i++) (function(b) {
+    var indice = +b.getAttribute('data-i'), direcao = +b.getAttribute('data-d');
+    function inicio(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      if (b.setPointerCapture && e.pointerId !== undefined) { try { b.setPointerCapture(e.pointerId); } catch (_) {} }
+      segurando[indice] = direcao; b.classList.add('on'); vibrar(12); enviar('m,' + indice + ',' + direcao);
+    }
+    function fim() {
+      if (segurando[indice] !== direcao) return;
+      delete segurando[indice]; b.classList.remove('on'); enviar('m,' + indice + ',0');
+    }
+    if (window.PointerEvent) {
+      b.addEventListener('pointerdown', inicio);
+      b.addEventListener('pointerup', fim);
+      b.addEventListener('pointercancel', fim);
+      b.addEventListener('lostpointercapture', fim);
+    } else {
+      b.addEventListener('touchstart', inicio, {passive:false});
+      b.addEventListener('touchend', fim);
+      b.addEventListener('touchcancel', fim);
+      b.addEventListener('mousedown', inicio);
+      b.addEventListener('mouseup', fim);
+      b.addEventListener('mouseleave', fim);
+    }
+    b.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+  })(botoes[i]);
 }
-
-montar([{n:"Base",m:"Esquerda",p:"Direita"},{n:"Ombro",m:"Desce",p:"Sobe"},{n:"Cotovelo",m:"Recolhe",p:"Estica"},{n:"Garra",m:"Abre",p:"Fecha"}]);
-
 function atualizar(s) {
   if (!estado || estado.j.length !== s.j.length) montar(s.j);
   estado = s;
-  s.j.forEach((x, i) => {
-    const t = $('t' + i);
-    if (x.t) { t.textContent = 'solte o botão'; t.className = 'tag lim'; }
+  for (var i = 0; i < s.j.length; i++) {
+    var x = s.j[i], t = $('t' + i);
+    if (x.t) { t.textContent = 'solte o botao'; t.className = 'tag lim'; }
     else if (x.d) { t.textContent = x.d > 0 ? x.p : x.m; t.className = 'tag mov'; }
     else { t.textContent = 'parado'; t.className = 'tag'; }
-  });
+  }
   if (document.activeElement !== $('vel')) $('vel').value = s.v;
   $('vv').textContent = s.v + '%';
 }
-
 function pararTudo() {
-  Object.keys(segurando).forEach(k => delete segurando[k]);
-  document.querySelectorAll('.hold.on').forEach(b => b.classList.remove('on'));
+  segurando = {};
+  var ativos = document.querySelectorAll('.hold.on');
+  for (var i = 0; i < ativos.length; i++) ativos[i].classList.remove('on');
   fila = null; enviar('x');
 }
-$('stop').onclick = () => { vibrar([30, 40, 30]); pararTudo(); };
-$('vel').oninput = () => { $('vv').textContent = $('vel').value + '%'; enviar('v,' + $('vel').value); };
-
-// Enquanto houver botão apertado, repete o comando (se parar de chegar, o motor para)
-setInterval(() => {
-  const ks = Object.keys(segurando);
-  enviar(ks.length ? ks.map(i => `m,${i},${segurando[i]}`).join(';') : 'p');
-}, 150);
-document.addEventListener('visibilitychange', () => { if (document.hidden) pararTudo(); });
-window.addEventListener('blur', () => { if (Object.keys(segurando).length) pararTudo(); });
+montar(inicial);
+$('stop').onclick = function() { vibrar([30,40,30]); pararTudo(); };
+$('vel').oninput = function() { $('vv').textContent = $('vel').value + '%'; enviar('v,' + $('vel').value); };
+window.setInterval(function() {
+  var comandos = [], k;
+  for (k in segurando) if (Object.prototype.hasOwnProperty.call(segurando, k)) comandos.push('m,' + k + ',' + segurando[k]);
+  enviar(comandos.length ? comandos.join(';') : 'p');
+}, 250);
+document.addEventListener('visibilitychange', function() { if (document.hidden) pararTudo(); });
+window.addEventListener('blur', function() { if (Object.keys(segurando).length) pararTudo(); });
 enviar('p');
 </script>
 </body>
