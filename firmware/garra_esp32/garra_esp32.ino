@@ -88,7 +88,7 @@ const char PAGINA_HTML[] PROGMEM = R"rawliteral(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0d1117">
+<meta name="theme-color" content="#0b1220">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -99,43 +99,46 @@ const char PAGINA_HTML[] PROGMEM = R"rawliteral(
 <title>Garra</title>
 <style>
   :root {
-    --bg:#0d1117; --card:#161d27; --card2:#1e2734; --line:#2a3544;
-    --txt:#e9eef5; --sub:#8b98a9; --acc:#ffb020; --acc-txt:#1a1200;
-    --red:#ef4444; --ok:#22c55e; --warn:#f59e0b;
+    color-scheme:dark;
+    --bg:#0b1220; --card:#131f33; --card2:#1c2b43; --line:#2b3d5a;
+    --txt:#edf4ff; --sub:#9aacc5; --acc:#4c8dff; --acc-txt:#ffffff;
+    --red:#ff706f; --ok:#41d6b0; --warn:#ffcf78;
   }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
-  html, body { height:100%; }
-  body { margin:0; background:var(--bg); color:var(--txt); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  html, body { min-height:100%; }
+  body { margin:0; background:radial-gradient(ellipse at 65% -10%,#1b3152 0,transparent 48%),var(--bg); color:var(--txt); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
          padding:max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
-         display:flex; flex-direction:column; gap:12px; overscroll-behavior:none; }
-  header { display:flex; align-items:center; gap:10px; }
-  .logo { width:34px; height:34px; border-radius:9px; background:var(--acc); display:grid; place-items:center; flex:none; }
+         display:flex; flex-direction:column; gap:14px; overscroll-behavior:none; max-width:760px; margin:0 auto; }
+  header { display:flex; align-items:center; gap:12px; padding:8px 2px 10px; }
+  .logo { width:44px; height:44px; border-radius:15px; background:linear-gradient(145deg,#58a4ff,#3474d6); display:grid; place-items:center; flex:none; box-shadow:0 7px 20px #3478f640; }
   .logo svg { width:22px; height:22px; }
-  h1 { font-size:18px; margin:0; font-weight:700; letter-spacing:.01em; }
-  .st { margin-left:auto; display:flex; align-items:center; gap:7px; font-size:13px; color:var(--sub); }
-  .st i { width:9px; height:9px; border-radius:50%; background:var(--red); box-shadow:0 0 0 3px rgba(239,68,68,.18); }
-  .st.on i { background:var(--ok); box-shadow:0 0 0 3px rgba(34,197,94,.18); }
-  #stop { height:58px; border:0; border-radius:14px; background:var(--red); color:#fff; font-size:19px; font-weight:800; letter-spacing:.06em;
-          display:flex; align-items:center; justify-content:center; gap:10px; }
-  #stop:active { filter:brightness(.85); transform:scale(.99); }
-  #grid { display:grid; grid-template-columns:1fr; gap:10px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px; display:flex; flex-direction:column; gap:10px; }
-  .top { display:flex; align-items:center; justify-content:space-between; }
-  .name { font-size:16px; font-weight:700; }
-  .tag { font-size:12px; color:var(--sub); padding:3px 9px; border-radius:99px; background:var(--card2); }
-  .tag.mov { color:var(--acc-txt); background:var(--acc); }
-  .tag.lim { color:#1a0f00; background:var(--warn); }
-  .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .hold { height:72px; border:1px solid var(--line); border-radius:13px; background:var(--card2); color:var(--txt);
-          font-size:16px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px; touch-action:none; }
-  .hold svg { width:20px; height:20px; flex:none; }
-  .hold.on { background:var(--acc); color:var(--acc-txt); border-color:var(--acc); transform:scale(.98); }
-  .vel { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 14px; display:flex; align-items:center; gap:14px; }
-  .vel span { font-size:14px; color:var(--sub); }
-  .vel b { font-variant-numeric:tabular-nums; min-width:44px; text-align:right; }
-  input[type=range] { flex:1; height:32px; accent-color:var(--acc); }
-  .dica { text-align:center; font-size:12px; color:var(--sub); margin:0; }
-  @media (min-width:640px) { #grid { grid-template-columns:1fr 1fr; } }
+  h1 { font-size:17px; margin:0; font-weight:750; letter-spacing:.01em; }
+  .subtitle { font-size:11px; color:var(--sub); margin-top:2px; }
+  .st { margin-left:auto; display:flex; align-items:center; gap:8px; font-size:11px; color:var(--sub); padding:8px 10px; border:1px solid var(--line); background:#111b2d; border-radius:99px; box-shadow:0 3px 10px #0003; }
+  .st i { width:9px; height:9px; border-radius:50%; background:var(--red); box-shadow:0 0 0 3px #ff706f25; }
+  .st.on i { background:var(--ok); box-shadow:0 0 0 3px #41d6b025; }
+  #stop { height:56px; border:0; border-radius:16px; background:linear-gradient(125deg,#f48675,#e55f60); color:#fff; font-size:15px; font-weight:850; letter-spacing:.08em;
+          display:flex; align-items:center; justify-content:center; gap:10px; box-shadow:0 8px 20px #e55f602b; }
+  #stop:active { filter:brightness(.92); transform:scale(.99); }
+  #grid { display:grid; grid-template-columns:1fr; gap:11px; }
+  .card { background:linear-gradient(145deg,#17263e,#121d30); border:1px solid #2b3d5a; border-radius:18px; padding:13px; display:flex; flex-direction:column; gap:10px; box-shadow:0 8px 22px #0004; }
+  .top { display:flex; align-items:center; justify-content:space-between; min-height:25px; }
+  .name { font-size:15px; font-weight:750; letter-spacing:.01em; }
+  .tag { font-size:10px; color:var(--sub); padding:5px 9px; border-radius:99px; background:#202f48; }
+  .tag.mov { color:#fff; background:var(--acc); }
+  .tag.lim { color:#392800; background:#ffcf78; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+  .hold { height:60px; border:1px solid #344968; border-radius:13px; background:linear-gradient(180deg,#263a59,#1b2b44); color:#edf4ff;
+          font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:7px; touch-action:none; transition:transform .08s,background .08s; box-shadow:0 4px 10px #0003; }
+  .hold svg { width:18px; height:18px; flex:none; }
+  .hold.on { background:#52bdff; color:#08233b; border-color:#52bdff; transform:scale(.97); box-shadow:0 0 0 3px #52bdff30; }
+  .vel { background:linear-gradient(145deg,#17263e,#121d30); border:1px solid #2b3d5a; border-radius:17px; padding:12px 14px; display:flex; align-items:center; gap:12px; box-shadow:0 8px 20px #0004; }
+  .velhead { display:contents; }
+  .vel span { font-size:13px; color:var(--sub); }
+  .vel b { font-variant-numeric:tabular-nums; min-width:42px; text-align:right; color:#70d5ff; font-size:14px; }
+  input[type=range] { flex:1; height:32px; accent-color:#70d5ff; }
+  .dica { text-align:center; font-size:11px; color:var(--sub); margin:0; }
+  @media (min-width:640px) { #grid { grid-template-columns:1fr 1fr; } body { padding-top:22px; } }
   @media (orientation:landscape) and (max-height:500px) {
     body { gap:8px; } #stop { height:46px; } .hold { height:56px; } #grid { grid-template-columns:1fr 1fr; gap:8px; }
     .card { padding:10px; gap:8px; } .dica { display:none; }
@@ -145,11 +148,11 @@ const char PAGINA_HTML[] PROGMEM = R"rawliteral(
 <body>
 <header>
   <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1200" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h8M8 20v-5l5-6M13 9l4-4M17 5l3 1M17 5l-1 3"/><circle cx="8" cy="15" r="1.6" fill="#1a1200"/></svg></div>
-  <h1>Garra Hidráulica</h1>
+  <div><h1>Garra Hidráulica</h1><div class="subtitle">Painel de movimento</div></div>
   <div class="st" id="st"><i></i><span>desconectado</span></div>
 </header>
 
-<button id="stop"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>PARAR TUDO</button>
+<button type="button" id="stop"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>PARAR TUDO</button>
 
 <div id="grid"></div>
 
@@ -192,8 +195,8 @@ function montar(j) {
     <div class="card">
       <div class="top"><span class="name">${x.n}</span><span class="tag" id="t${i}">parado</span></div>
       <div class="row">
-        <button class="hold" data-i="${i}" data-d="-1">${ICON.l}${x.m}</button>
-        <button class="hold" data-i="${i}" data-d="1">${x.p}${ICON.r}</button>
+        <button type="button" class="hold" data-i="${i}" data-d="-1">${ICON.l}${x.m}</button>
+        <button type="button" class="hold" data-i="${i}" data-d="1">${x.p}${ICON.r}</button>
       </div>
     </div>`).join('');
   document.querySelectorAll('.hold').forEach(b => {
@@ -248,9 +251,9 @@ enviar('p');
 )rawliteral";
 
 // Ícone e manifesto: permitem "Adicionar à tela inicial" com cara de app
-const char ICONE_SVG[] PROGMEM = R"rawliteral(<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#ffb020"/><g fill="none" stroke="#1a1200" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"><path d="M110 410h170M195 410v-100l105-125M300 185l80-80M380 105l60 20M380 105l-20 60"/></g><circle cx="195" cy="310" r="30" fill="#1a1200"/></svg>)rawliteral";
+const char ICONE_SVG[] PROGMEM = R"rawliteral(<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#3478f6"/><g fill="none" stroke="#ffffff" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"><path d="M110 410h170M195 410v-100l105-125M300 185l80-80M380 105l60 20M380 105l-20 60"/></g><circle cx="195" cy="310" r="30" fill="#ffffff"/></svg>)rawliteral";
 
-const char MANIFESTO_JSON[] PROGMEM = R"rawliteral({"name":"Garra Hidráulica","short_name":"Garra","start_url":"/","display":"standalone","orientation":"any","background_color":"#0d1117","theme_color":"#0d1117","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]})rawliteral";
+const char MANIFESTO_JSON[] PROGMEM = R"rawliteral({"name":"Garra Hidráulica","short_name":"Garra","start_url":"/","display":"standalone","orientation":"any","background_color":"#0b1220","theme_color":"#0b1220","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]})rawliteral";
 
 // ============================================================
 //  PROGRAMA
