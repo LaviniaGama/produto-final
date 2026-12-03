@@ -105,10 +105,10 @@ const char PAGINA_HTML[] PROGMEM = R"rawliteral(
     --red:#ff647c; --ok:#5ce0b0; --warn:#ffbf69;
   }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
-  html, body { min-height:100%; }
+  html, body { min-height:100%; background:#f4f6f7; }
   body { margin:0; background:radial-gradient(ellipse at 65% -10%,#123844 0,transparent 48%),var(--bg); color:var(--txt); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-         padding:max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
-         display:flex; flex-direction:column; gap:14px; overscroll-behavior:none; max-width:760px; margin:0 auto; }
+         padding:22px 16px 20px;
+         display:flex; flex-direction:column; gap:14px; overscroll-behavior:none; width:min(100%,390px); max-width:390px; min-height:calc(100vh - 8px); margin:4px auto; border-radius:30px; box-shadow:0 18px 55px #0008; }
   header { display:flex; align-items:center; gap:12px; padding:8px 2px 10px; }
   .logo { width:44px; height:44px; border-radius:15px; background:linear-gradient(145deg,#43d9df,#159cae); display:grid; place-items:center; flex:none; box-shadow:0 7px 20px #159cae40; }
   .logo svg { width:22px; height:22px; }
@@ -139,7 +139,7 @@ const char PAGINA_HTML[] PROGMEM = R"rawliteral(
   .vel b { font-variant-numeric:tabular-nums; min-width:42px; text-align:right; color:#5ce0e5; font-size:14px; }
   input[type=range] { flex:1; height:32px; accent-color:#5ce0e5; }
   .dica { text-align:center; font-size:11px; color:var(--sub); margin:0; }
-  @media (min-width:640px) { #grid { grid-template-columns:1fr 1fr; } body { padding-top:22px; } }
+  @media (min-width:640px) { #grid { grid-template-columns:1fr; } body { padding-top:22px; } }
   @media (orientation:landscape) and (max-height:500px) {
     body { gap:8px; } #stop { height:46px; } .hold { height:56px; } #grid { grid-template-columns:1fr 1fr; gap:8px; }
     .card { padding:10px; gap:8px; } .dica { display:none; }
