@@ -4,18 +4,11 @@ Braço robótico com garra movido por **8 seringas com água** e **4 motores DC*
 pelo **celular** através da rede Wi‑Fi criada por um **ESP32**. Sem internet, sem app de loja,
 sem biblioteca extra e sem emendar fios.
 
-<p align="center">
-  <img src="docs/img/braco-vista-lateral.png" alt="Vista lateral do braço com as seringas" width="640"><br>
-  <img src="docs/img/app-celular.png" alt="App de controle no celular" width="240">
-</p>
-
 ```
 Celular → Wi-Fi → ESP32 → Ponte H → Motor DC → Manivela → Seringa mestre → água → Seringa escrava → Junta
 ```
 
 ## Diagrama completo
-
-<p align="center"><img src="docs/img/garra-completa.png" alt="Garra completa: ESP32 DevKit V1 no centro, uma ponte H L298N de cada lado com dois motores cada, fonte de 7 V nas trilhas da protoboard e o +5V da Ponte H 1 alimentando o VIN do ESP32"></p>
 
 | Ligação | De → Para |
 |---|---|
@@ -32,8 +25,6 @@ Detalhes e checklist no [capítulo 4](tutorial/04-ligacao-eletrica.md).
 
 Comece pelo **[teste rápido](tutorial/00-teste-rapido.md)**: valida o código com metade das peças,
 sem mudar nada no programa.
-
-<p align="center"><img src="docs/img/teste-1-ponte-h.png" alt="Teste com 1 ponte H L298N e 2 motores" width="640"></p>
 
 ## Tutorial passo a passo
 
@@ -61,7 +52,6 @@ sem mudar nada no programa.
 
 - **Rede:** `Garra-ESP`, senha `garra1234`, endereço **http://192.168.4.1**
 - **Fonte:** 7 V, 2 A ou mais (o L298N perde ~2 V). O ESP32 recebe 5 V do borne +5V da Ponte H 1 no VIN, sem USB
-- **Diagrama completo:** [`docs/img/garra-completa.png`](docs/img/garra-completa.png)
 - **Código:** um arquivo só, [`firmware/garra_esp32/garra_esp32.ino`](firmware/garra_esp32/garra_esp32.ino)
 
 ## Estrutura do repositório
