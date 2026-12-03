@@ -105,10 +105,10 @@ const char PAGINA_HTML[] PROGMEM = R"rawliteral(
     --red:#ff647c; --ok:#5ce0b0; --warn:#ffbf69;
   }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
-  html, body { min-height:100%; background:#f4f6f7; }
+  html, body { min-height:100%; background:#07131c; }
   body { margin:0; background:radial-gradient(ellipse at 65% -10%,#123844 0,transparent 48%),var(--bg); color:var(--txt); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
          padding:22px 16px 20px;
-         display:flex; flex-direction:column; gap:14px; overscroll-behavior:none; width:min(calc(100% - 8px),760px); max-width:760px; min-height:calc(100vh - 8px); margin:4px auto; border-radius:30px; box-shadow:0 18px 55px #0008; }
+         display:flex; flex-direction:column; gap:14px; overscroll-behavior:none; width:100%; max-width:none; min-height:100vh; margin:0; border-radius:0; box-shadow:none; }
   header { display:flex; align-items:center; gap:12px; padding:8px 2px 10px; }
   .logo { width:44px; height:44px; border-radius:15px; background:linear-gradient(145deg,#43d9df,#159cae); display:grid; place-items:center; flex:none; box-shadow:0 7px 20px #159cae40; }
   .logo svg { width:22px; height:22px; }
@@ -155,7 +155,12 @@ const char PAGINA_HTML[] PROGMEM = R"rawliteral(
 
 <button type="button" id="stop"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>PARAR TUDO</button>
 
-<div id="grid"></div>
+<div id="grid">
+  <div class="card"><div class="top"><span class="name">Base</span><span class="tag" id="t0">parado</span></div><div class="row"><button type="button" class="hold" data-i="0" data-d="-1">Esquerda</button><button type="button" class="hold" data-i="0" data-d="1">Direita</button></div></div>
+  <div class="card"><div class="top"><span class="name">Ombro</span><span class="tag" id="t1">parado</span></div><div class="row"><button type="button" class="hold" data-i="1" data-d="-1">Desce</button><button type="button" class="hold" data-i="1" data-d="1">Sobe</button></div></div>
+  <div class="card"><div class="top"><span class="name">Cotovelo</span><span class="tag" id="t2">parado</span></div><div class="row"><button type="button" class="hold" data-i="2" data-d="-1">Recolhe</button><button type="button" class="hold" data-i="2" data-d="1">Estica</button></div></div>
+  <div class="card"><div class="top"><span class="name">Garra</span><span class="tag" id="t3">parado</span></div><div class="row"><button type="button" class="hold" data-i="3" data-d="-1">Abre</button><button type="button" class="hold" data-i="3" data-d="1">Fecha</button></div></div>
+</div>
 
 <div class="vel">
   <span>Velocidade</span>
