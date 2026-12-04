@@ -194,7 +194,7 @@ function enviar(m) {
     if (ok) { online(true); atualizar(dados); } else { online(false); }
     if (fila) { var proximo = fila; fila = null; enviar(proximo); }
   }
-  req.open('GET', '/cmd?c=' + encodeURIComponent(m), true);
+  req.open('GET', '/cmd?c=' + encodeURIComponent(m) + '&_=' + Date.now(), true);
   req.timeout = 3000;
   req.onreadystatechange = function() {
     if (req.readyState !== 4) return;
@@ -391,12 +391,18 @@ void setup() {
   Serial.print("Abra no celular: http://");
   Serial.println(WiFi.softAPIP());
 
-  server.on("/", []() { server.send(200, "text/html", PAGINA_HTML); });
+  server.on("/", []() {
+    server.sendHeader("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
+    server.send(200, "text/html", PAGINA_HTML);
+  });
   server.on("/icon.svg", []() {
     server.sendHeader("Cache-Control", "max-age=86400");
     server.send(200, "image/svg+xml", ICONE_SVG);
   });
-  server.on("/manifest.json", []() { server.send(200, "application/manifest+json", MANIFESTO_JSON); });
+  server.on("/manifest.json", []() {
+    server.sendHeader("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
+    server.send(200, "application/manifest+json", MANIFESTO_JSON);
+  });
   server.on("/cmd", []() {
     if (server.hasArg("c")) {            // vários comandos separados por ';'
       String c = server.arg("c");
@@ -408,6 +414,7 @@ void setup() {
         ini = fim + 1;
       }
     }
+    server.sendHeader("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
     server.send(200, "application/json", estadoJson());
   });
   server.onNotFound([]() {

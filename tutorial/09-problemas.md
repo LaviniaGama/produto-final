@@ -21,7 +21,7 @@
 | A rede `Garra-ESP` não aparece | Confira no Monitor Serial se o ESP32 iniciou. Aperte EN/RST |
 | Conecta mas o celular sai da rede ("sem internet") | Escolha **manter conectado** e desligue os dados móveis |
 | A página não abre | Digite `http://192.168.4.1` (com `http://`) |
-| Indicador vermelho ("desconectado") | O celular saiu da rede Garra-ESP. Reconecte |
+| Indicador vermelho ("desconectado") | Abra `http://192.168.4.1/cmd?c=p` no mesmo celular. Se aparecer JSON, atualize a página do controle; se não, reconecte à rede Garra-ESP e confira o Monitor Serial |
 
 ## Motores e hidráulica
 
